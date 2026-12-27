@@ -1,0 +1,11 @@
+{
+  "name": "InkMermaid",
+  "desc": "Create Mermaid diagrams from typed or handwritten note content.",
+  "iconPath": "assets/icon.png",
+  "versionName": "0.0.8",
+  "versionCode": "8",
+  "pluginID": "pwty409o16oj95w8",
+  "pluginKey": "InkMermaid",
+  "jsMainPath": "index",
+  "uses-permissions": ["plugin.permission.FILE:READ", "plugin.permission.FILE:WRITE"]
+}
