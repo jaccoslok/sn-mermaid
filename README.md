@@ -82,11 +82,14 @@ Other platforms and tool versions have not been verified to the same extent.
 - `jq` or Python 3, plus standard shell tools and `zip`, for the build script.
   Watchman is optional for the one-shot build.
 
-From the project directory:
+From the repository root, enter the project directory and install dependencies:
 
 ```sh
+cd InkMermaid
 npm ci
 ```
+
+Run the remaining commands in this section from `InkMermaid/`.
 
 For example, on macOS, configure the Android SDK and JDK paths for your
 installation:
@@ -120,43 +123,44 @@ that a plugin package works on a real device.
 ./buildPlugin.sh
 ```
 
-The output is `build/outputs/InkMermaid.snplg`. The build bundles the
+The output is `InkMermaid/build/outputs/InkMermaid.snplg` relative to the
+repository root. The build bundles the
 JavaScript and packages an Android native module for the WebView and file
 writer. Check the build log for **BUILD SUCCESSFUL** and **APK build
 succeeded**: the packaging script can continue after a native build failure.
 
 Copy the package to the device and use **Settings > Apps > Plugins > Add
 Plugin** to select it. For updates, increment `versionCode` in
-[`PluginConfig.json`](./PluginConfig.json), keep the plugin ID stable, rebuild,
+[`PluginConfig.json`](./InkMermaid/PluginConfig.json), keep the plugin ID stable, rebuild,
 and explicitly select the newly built package using **Add Plugin**. Reinstalling
 an older managed copy may not install the new build.
 
 ## How it works
 
-1. [`index.js`](./index.js) registers toolbar and selection actions;
-   [`buttonEvents.ts`](./buttonEvents.ts) queues early button events until the
+1. [`index.js`](./InkMermaid/index.js) registers toolbar and selection actions;
+   [`buttonEvents.ts`](./InkMermaid/buttonEvents.ts) queues early button events until the
    UI is ready.
-2. [`App.tsx`](./App.tsx) hosts the editor and WebView.
-   [`FlowchartBuilder.tsx`](./FlowchartBuilder.tsx) and
-   [`flowchart.ts`](./flowchart.ts) implement the guided builder and generate
+2. [`App.tsx`](./InkMermaid/App.tsx) hosts the editor and WebView.
+   [`FlowchartBuilder.tsx`](./InkMermaid/FlowchartBuilder.tsx) and
+   [`flowchart.ts`](./InkMermaid/flowchart.ts) implement the guided builder and generate
    Mermaid text.
-3. [`lassoRecognition.ts`](./lassoRecognition.ts) requests read permission,
+3. [`lassoRecognition.ts`](./InkMermaid/lassoRecognition.ts) requests read permission,
    obtains selected elements, calls the Supernote recognizer, and normalizes
    common OCR errors.
-4. [`mermaid.html`](./android/app/src/main/assets/mermaid.html) contains the
+4. [`mermaid.html`](./InkMermaid/android/app/src/main/assets/mermaid.html) contains the
    bundled Mermaid engine, preview, and PNG export. The
-   [`html-transformer.js`](./html-transformer.js) and
-   [`metro.config.js`](./metro.config.js) embed the HTML in the React Native
+   [`html-transformer.js`](./InkMermaid/html-transformer.js) and
+   [`metro.config.js`](./InkMermaid/metro.config.js) embed the HTML in the React Native
    bundle. Do not switch to a `file:///android_asset/` URL without testing the
    plugin host: it previously resolved against the host rather than the plugin.
-5. [`insertDiagram.ts`](./insertDiagram.ts) checks the active note and page,
+5. [`insertDiagram.ts`](./InkMermaid/insertDiagram.ts) checks the active note and page,
    requests write permission, stores the exported PNG in the plugin directory,
    rechecks the note and page, and calls Supernote's image insertion API.
 
 The renderer is bundled for offline use; installing dependencies and building
 may require internet access. Reading a lasso requires `FILE:READ`; modifying a
 note requires `FILE:WRITE`. Both permissions are declared in
-[`PluginConfig.json`](./PluginConfig.json) and requested when needed. The
+[`PluginConfig.json`](./InkMermaid/PluginConfig.json) and requested when needed. The
 plugin does not need shared-storage permission merely to display the bundled
 preview.
 
@@ -187,7 +191,7 @@ messages. Do not include private notes or sensitive information in reports.
 
 ## License and acknowledgments
 
-InkMermaid is licensed under the [MIT License](./LICENSE). Dependencies and
+InkMermaid is licensed under the [MIT License](./InkMermaid/LICENSE). Dependencies and
 bundled third-party code have their own licenses and notices.
 
 InkMermaid uses [Mermaid](https://mermaid.js.org/),
