@@ -46,7 +46,8 @@ Known limitations:
 
 ## Using the plugin
 
-1. Install a built `.snplg` via **Settings > Apps > Plugins > Add Plugin**.
+1. Download `InkMermaid.snplg` from the repository's Releases page, or build it
+   locally, and install it via **Settings > Apps > Plugins > Add Plugin**.
 2. Open a note and choose **InkMermaid** from the toolbar.
 3. Type Mermaid text or choose a starter template. Alternatively, select
    **Build flowchart**, add and label nodes, connect them, and choose **Use in
@@ -134,6 +135,19 @@ Plugin** to select it. For updates, increment `versionCode` in
 [`PluginConfig.json`](./InkMermaid/PluginConfig.json), keep the plugin ID stable, rebuild,
 and explicitly select the newly built package using **Add Plugin**. Reinstalling
 an older managed copy may not install the new build.
+
+### GitHub builds and releases
+
+The [build workflow](./.github/workflows/build-plugin.yml) runs the checks and
+builds the plugin on pushes to `main`, pull requests, version tags, and manual
+dispatch. Successful runs retain `InkMermaid.snplg` as a workflow artifact;
+GitHub may require sign-in to download artifacts.
+
+Pushing a `v`-prefixed tag matching the version in both `package.json` and
+`PluginConfig.json` (for example, `v0.0.8`) also creates a GitHub prerelease
+with the plugin as a downloadable asset. Increment `versionCode` for device
+updates before tagging. Review and test the package on a physical device before
+promoting the prerelease; automated checks do not verify device behavior.
 
 ## How it works
 
