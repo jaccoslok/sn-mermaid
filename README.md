@@ -10,6 +10,8 @@ The interface is designed for a stylus and E Ink: high contrast, large touch
 targets, and no animation. It uses React Native, Supernote's `sn-plugin-lib`,
 and a bundled Mermaid renderer.
 
+![Supernote note showing flowchart and sequence diagrams and a work-in-progress mindmap](./Screenshot.png)
+
 ## Status
 
 This is early-stage software, not a finished release. The toolbar, preview, and
